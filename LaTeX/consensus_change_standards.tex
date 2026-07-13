@@ -1,4 +1,6 @@
 \documentclass[11pt, twoside, openright]{book}
+\newif\ifssrn\ssrnfalse
+\ifdefined\ssrnmode\ssrntrue\fi
 
 % Match modern PDF version of embedded figures
 \pdfminorversion=7
@@ -49,6 +51,16 @@
   pdfsubject={Bitcoin Protocol Governance},
   pdfcreator={The Forum Press},
   pdfkeywords={Bitcoin, consensus change, soft fork, hard fork, BIP, protocol governance, BIP-110, chain split, activation threshold, negligence, tortious interference, fiduciary duty, antitrust, Taproot, SegWit}
+}
+
+% ---- SSRN build: neutralize book metadata + shared front-matter macros ----
+\ifssrn\hypersetup{pdfcreator={}, pdfproducer={}, pdftitle={Consensus Change Standards: A Legal and Technical Framework for Bitcoin Protocol Governance}}\fi
+\newcommand{\ccsnoticedisclaimer}{\textit{Notice and Disclaimer.} This document is provided for informational and educational purposes only. It does not constitute legal advice and is not a solicitation for legal services or attorney advertising. The legal analysis herein draws primarily on California state law and federal authority; readers in other jurisdictions should not assume it applies to their circumstances. Nothing in this document creates an attorney-client relationship between the author and any reader. No warranty is made as to the accuracy, completeness, or current applicability of the content; readers should not rely on it as a substitute for individualized professional advice and should consult qualified legal counsel licensed in their jurisdiction regarding any specific question. The views expressed are the author's own and do not represent the views of any employer, client, or affiliated organization. This document does not recommend for or against the substantive merits of any particular consensus change proposal, including BIP-110; it evaluates the readiness of activation processes. The model policy language in Appendix~B is illustrative drafting for adaptation by qualified counsel and likewise does not constitute legal advice.}
+\newcommand{\ccsabstractbody}{%
+Bitcoin has no formal process for evaluating proposed changes to its consensus rules. The Bitcoin Improvement Proposal (BIP) system provides a way to propose changes, but sets no minimum standards a proposal must meet before the community considers activation. There are no required review periods, no mandatory code audit standards, no agreed-upon activation thresholds, no chain split risk assessment methodology, and no framework for evaluating the legal and economic consequences of a failed activation.\par
+This absence of standards has produced predictable results. The block size wars of 2015--2017 consumed years of developer time, fractured the community, and produced a contentious hard fork. The SegWit activation is widely credited to the threat of a novel User Activated Soft Fork (UASF)\,---\,BIP-148\,---\,breaking the deadlock that had persisted after BIP-9 signaling failed to reach its 95\% threshold over the preceding eight months. More recently, BIP-110\,---\,a proposed temporary soft fork to restrict arbitrary data in Bitcoin transactions\,---\,was released with an activation client that multiple developers reported contained significant bugs. Its deployment paired that client with a 55\% activation threshold far below any successful modern deployment and a six-week timeline from initial proposal to activation client\,---\,shorter than the review period of every modern successful soft fork, for SegWit and Taproot by more than an order of magnitude. The activation client was first distributed alongside stable Knots releases on node management platforms with no risk disclosure or visual differentiation, then bundled into the default release stream itself\,---\,so that the routine upgrade ladder terminates in a confirmation dialog that presents consensus alteration as the path forward.\par
+This paper proposes a framework for evaluating Bitcoin consensus change proposals, and it begins from a claim these debates rarely confront: the catastrophic failure mode of a consensus change\,---\,a persistent chain split\,---\,has a computable risk profile, and that risk depends almost entirely on one variable, the share of hashrate that will enforce the new rules at activation. Section~3 models it and shows it is not a smooth function of that share but a cliff: at 55\% enforcement the chance of a six-block reorganization during activation is roughly thirty percent; by 90\% or above it is effectively zero, five to seven orders of magnitude lower. Much of the governance argument turns out to be a fight over a number\,---\,one the standard mathematics of chain-race security already supplies, but that the activation debate has almost never computed. The framework builds on that quantification, on the history of Bitcoin's prior consensus changes, on the maturity-gate principles the open-standards tradition has applied to protocol governance for thirty years, and on a legal analysis of the liabilities an inadequately reviewed activation creates. It is practical, concrete, and immediately applicable. It proposes no changes to Bitcoin's code; it proposes standards for the process by which such changes are evaluated, debated, and either adopted or rejected.\par
+The author is a practicing litigator, solo Bitcoin miner, full node operator, and computer scientist\,---\,roles that carry their own operational stake in how block space is used. This framework is written from the intersection of those disciplines, and is deliberately limited to procedural standards so that its conclusions do not turn on the author's view of the underlying inscription debate. The problems it addresses\,---\,governance, liability, technical risk, and economic consequence\,---\,cannot be fully analyzed from any single perspective.%
 }
 \usepackage{bookmark}
 \usepackage{emptypage}
@@ -190,6 +202,38 @@
 
 \frontmatter
 
+\ifssrn
+% ---------- SSRN WORKING-PAPER FRONT PAGE (\ssrnmode only) ----------
+\thispagestyle{empty}
+\vspace*{0.4in}
+\begin{center}
+{\LARGE\bfseries Consensus Change Standards\par}
+\vspace{6pt}
+{\large\itshape A Legal and Technical Framework for Bitcoin Protocol Governance\par}
+\vspace{12pt}
+{\normalsize\bfseries Asaf Fulks, J.D.\par}
+\vspace{3pt}
+{\footnotesize California State Bar No.~343622 \,\textbar\,\ Admitted, U.S.~District Court, Central District of California \,\textbar\,\ asaffulkslaw.com\par}
+\vspace{10pt}
+{\small Working paper \,\textbar\,\ July 2026\par}
+\end{center}
+\vspace{12pt}
+\begin{center}\rule{0.55\linewidth}{0.4pt}\end{center}
+\vspace{8pt}
+{\small
+\noindent\textbf{Abstract.}\enspace \ccsabstractbody\par
+\vspace{9pt}
+\noindent\textbf{Keywords:}\enspace Bitcoin; consensus rules; soft fork; hard fork; protocol governance; BIP-110; chain split; activation threshold; negligence; negligent misrepresentation; fiduciary duty; antitrust.\par
+\vspace{4pt}
+\noindent\textbf{JEL classification:}\enspace K13, K20, L17, O33, E42.\par
+\vspace{9pt}
+\noindent\textbf{AI-use disclosure.}\enspace The author prepared this working paper with the assistance of AI language tools (Anthropic's Claude) for drafting, editing, structural review, and citation- and consistency-checking, under the author's direction. All legal and technical authorities were independently verified by the author against primary sources; the author is solely responsible for the content, analysis, and any errors.\par
+\vspace{9pt}
+\noindent \ccsnoticedisclaimer\par
+}
+\clearpage
+\else
+
 % =========================================================================
 % COVER (full-bleed page i)
 % =========================================================================
@@ -270,10 +314,12 @@ Available at: \href{https://asaffulkslaw.com}{\nolinkurl{asaffulkslaw.com}}
 \textbf{Cite as:} Asaf Fulks, \textit{Consensus Change Standards: A Legal and Technical Framework for Bitcoin Protocol Governance} (5th ed.~2026), \href{https://asaffulkslaw.com}{\nolinkurl{asaffulkslaw.com}}.
 
 \vspace{0.8cm}
-\textit{Notice and Disclaimer.} This document is provided for informational and educational purposes only. It does not constitute legal advice and is not a solicitation for legal services or attorney advertising. The legal analysis herein draws primarily on California state law and federal authority; readers in other jurisdictions should not assume it applies to their circumstances. Nothing in this document creates an attorney-client relationship between the author and any reader. No warranty is made as to the accuracy, completeness, or current applicability of the content; readers should not rely on it as a substitute for individualized professional advice and should consult qualified legal counsel licensed in their jurisdiction regarding any specific question. The views expressed are the author's own and do not represent the views of any employer, client, or affiliated organization. This document does not recommend for or against the substantive merits of any particular consensus change proposal, including BIP-110; it evaluates the readiness of activation processes. The model policy language in Appendix~B is illustrative drafting for adaptation by qualified counsel and likewise does not constitute legal advice.
+\ccsnoticedisclaimer
 \end{flushleft}
 }% end \small
 \clearpage
+
+\fi
 
 % =========================================================================
 % ACKNOWLEDGMENTS
@@ -306,6 +352,7 @@ Per the disclosure standard this paper proposes (\sect{3.3}): Murch is a BIP edi
 % =========================================================================
 % ABSTRACT
 % =========================================================================
+\ifssrn\else  % SSRN: abstract sits on the title page instead
 \chapter*{Abstract}
 \addcontentsline{toc}{chapter}{Abstract}
 \markboth{Abstract}{Abstract}
@@ -315,16 +362,10 @@ Per the disclosure standard this paper proposes (\sect{3.3}): Murch is a BIP edi
 {\centering
 At 55\% hashrate enforcement, the chance of a six-block reorganization during activation is roughly \textbf{thirty percent}. By 90\% or above it is \textbf{effectively zero}\,---\,five to seven orders of magnitude lower. The catastrophic failure mode of a consensus change is \textbf{computable}, and much of the governance argument is a fight over that one number.\par}
 \end{tcolorbox}
-
-Bitcoin has no formal process for evaluating proposed changes to its consensus rules. The Bitcoin Improvement Proposal (BIP) system provides a way to propose changes, but sets no minimum standards a proposal must meet before the community considers activation. There are no required review periods, no mandatory code audit standards, no agreed-upon activation thresholds, no chain split risk assessment methodology, and no framework for evaluating the legal and economic consequences of a failed activation.
-
-This absence of standards has produced predictable results. The block size wars of 2015--2017 consumed years of developer time, fractured the community, and produced a contentious hard fork. The SegWit activation is widely credited to the threat of a novel User Activated Soft Fork (UASF)\,---\,BIP-148\,---\,breaking the deadlock that had persisted after BIP-9 signaling failed to reach its 95\% threshold over the preceding eight months. More recently, BIP-110\,---\,a proposed temporary soft fork to restrict arbitrary data in Bitcoin transactions\,---\,was released with an activation client that multiple developers reported contained significant bugs. Its deployment paired that client with a 55\% activation threshold far below any successful modern deployment and a six-week timeline from initial proposal to activation client\,---\,shorter than the review period of every modern successful soft fork, for SegWit and Taproot by more than an order of magnitude. The activation client was first distributed alongside stable Knots releases on node management platforms with no risk disclosure or visual differentiation, then bundled into the default release stream itself\,---\,so that the routine upgrade ladder terminates in a confirmation dialog that presents consensus alteration as the path forward.
-
-This paper proposes a framework for evaluating Bitcoin consensus change proposals, and it begins from a claim these debates rarely confront: the catastrophic failure mode of a consensus change\,---\,a persistent chain split\,---\,has a computable risk profile, and that risk depends almost entirely on one variable, the share of hashrate that will enforce the new rules at activation. Section~3 models it and shows it is not a smooth function of that share but a cliff: at 55\% enforcement the chance of a six-block reorganization during activation is roughly thirty percent; by 90\% or above it is effectively zero, five to seven orders of magnitude lower. Much of the governance argument turns out to be a fight over a number\,---\,one the standard mathematics of chain-race security already supplies, but that the activation debate has almost never computed. The framework builds on that quantification, on the history of Bitcoin's prior consensus changes, on the maturity-gate principles the open-standards tradition has applied to protocol governance for thirty years, and on a legal analysis of the liabilities an inadequately reviewed activation creates. It is practical, concrete, and immediately applicable. It proposes no changes to Bitcoin's code; it proposes standards for the process by which such changes are evaluated, debated, and either adopted or rejected.
-
-The author is a practicing litigator, solo Bitcoin miner, full node operator, and computer scientist\,---\,roles that carry their own operational stake in how block space is used. This framework is written from the intersection of those disciplines, and is deliberately limited to procedural standards so that its conclusions do not turn on the author's view of the underlying inscription debate. The problems it addresses\,---\,governance, liability, technical risk, and economic consequence\,---\,cannot be fully analyzed from any single perspective.
+\ccsabstractbody
 
 \cleardoublepage
+\fi  % end SSRN abstract skip
 
 % =========================================================================
 % SUMMARY FOR POLICYMAKERS  (the former standalone executive brief, folded in)
