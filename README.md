@@ -54,6 +54,7 @@ Machine-readable citation metadata lives in [`CITATION.cff`](CITATION.cff) (GitH
 Asaf Fulks is a practicing litigator (California State Bar No. 343622), solo Bitcoin miner, full node operator, and computer scientist (B.A. Computer Science, J.D. magna cum laude). He is admitted to the United States District Court for the Central District of California.
 
 - **Website:** [asaffulkslaw.com](https://asaffulkslaw.com)
+- **ORCID:** [0009-0000-3796-0476](https://orcid.org/0009-0000-3796-0476)
 - **Publisher:** [The Forum Press](https://theforumpress.com), a Fulks, Inc. company
 
 ## Contributing

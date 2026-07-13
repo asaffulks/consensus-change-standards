@@ -4,6 +4,7 @@ title: "Consensus Change Standards: A Legal and Technical Framework for Bitcoin 
 authors:
   - family-names: Fulks
     given-names: Asaf
+    orcid: "https://orcid.org/0009-0000-3796-0476"
 version: "5.0"
 date-released: 2026-07-12
 url: "https://asaffulkslaw.com"
@@ -35,6 +36,7 @@ preferred-citation:
   authors:
     - family-names: Fulks
       given-names: Asaf
+      orcid: "https://orcid.org/0009-0000-3796-0476"
   edition: "Fifth Edition"
   year: 2026
   month: 7
