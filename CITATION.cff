@@ -20,6 +20,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.20685221"
     description: "Version DOI (Zenodo) — Fourth Edition"
+  - type: url
+    value: "https://ssrn.com/abstract=7115158"
+    description: "SSRN working-paper page (Abstract ID 7115158)"
 license: CC-BY-4.0
 keywords:
   - Bitcoin
