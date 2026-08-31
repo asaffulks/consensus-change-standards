@@ -5,7 +5,9 @@
 # -- the comparison the caption draws. Bar COLOR encodes OUTCOME, reusing Fig 3.1's
 # risk-band palette so the two figures and the Sec 5.2 scorecard share one semantic:
 #   green = clean activation,  amber = forked then activated,  red = canceled,
-#   gray  = pending (BIP-110 -- undetermined, not failed; matches its hollow end-cap).
+#   gray  = not enforced (BIP-110 -- neither activated nor withdrawn; its mandatory
+#           window closed Aug 2026 with 0 of 2,016 blocks signaling. Deliberately NOT
+#           red: the proposal was never canceled, so red would misstate the outcome).
 # End-cap glyph (dot / x / hollow) repeats the outcome in shape, so the figure survives
 # grayscale printing and red-green colorblindness. A compact key sits above the lanes.
 import matplotlib.pyplot as plt
@@ -27,7 +29,7 @@ LANES = [
     ("SegWit",   2015.92, 2017.65, "20 months", "activated (95%)",              "dot",  None,   GREEN),
     ("SegWit2x", 2017.38, 2017.87, "~6 months", "canceled",                     "x",    None,   RED),
     ("Taproot",  2018.04, 2021.87, "~4 years",  "activated (90%)",              "dot",  None,   GREEN),
-    ("BIP-110",  2025.82, 2025.94, "6 weeks",   "voluntary <1%; forced activation ~Sep 2026", "open", 2026.70, GRAY),
+    ("BIP-110",  2025.82, 2025.94, "6 weeks",   "not enforced (0 of 2,016 in the mandatory window)", "open", 2026.70, GRAY),
 ]
 
 EDGE = "#555555"
@@ -62,7 +64,7 @@ key = [
     Patch(facecolor=GREEN, alpha=BAR_ALPHA, edgecolor=EDGE, lw=0.8, label="activated"),
     Patch(facecolor=AMBER, alpha=BAR_ALPHA, edgecolor=EDGE, lw=0.8, label="forked, then activated"),
     Patch(facecolor=RED,   alpha=BAR_ALPHA, edgecolor=EDGE, lw=0.8, label="canceled"),
-    Patch(facecolor=GRAY,  alpha=BAR_ALPHA, edgecolor=EDGE, lw=0.8, label="pending (July 2026)"),
+    Patch(facecolor=GRAY,  alpha=BAR_ALPHA, edgecolor=EDGE, lw=0.8, label="not enforced"),
 ]
 ax.legend(handles=key, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=4,
           frameon=False, fontsize=7.3, handlelength=1.1, handleheight=1.0,
@@ -84,4 +86,4 @@ ax.grid(axis="x", color="#ececec", lw=0.6, zorder=0)
 fig.tight_layout()
 fig.savefig("fig-2-1-timeline.pdf", bbox_inches="tight")
 fig.savefig("fig-2-1-timeline.png", dpi=200, bbox_inches="tight")
-print("fig 2.1 colored + legend + gray pending done")
+print("fig 2.1 colored + legend + gray not-enforced done")
