@@ -6,7 +6,7 @@
 <script>/* pre-paint theme (light default) — no flash; shares 'ccs-theme' with the landing page */
 (function(){try{var t=localStorage.getItem('ccs-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
 <title>Consensus Change Readiness Scorecard — Bitcoin protocol governance</title>
-<meta name="description" content="Score a proposed Bitcoin consensus change against a 20-criterion readiness standard. From Consensus Change Standards (Asaf Fulks, 5th ed. 2026).">
+<meta name="description" content="Score a proposed Bitcoin consensus change against a 20-criterion readiness standard. From Consensus Change Standards (Asaf Fulks, 6th ed. 2026).">
 <meta name="author" content="Asaf Fulks">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#f6f7f9">
@@ -139,7 +139,7 @@
   <header class="top">
     <div class="kicker">Bitcoin Protocol Governance</div>
     <h1>Consensus Change Readiness Scorecard</h1>
-    <p class="lede">Score a proposed change to Bitcoin&rsquo;s consensus rules against a published 20-criterion readiness standard. From <a href="https://github.com/asaffulks/consensus-change-standards/raw/main/consensus_change_standards_v5.pdf" target="_blank" rel="noopener">Consensus Change Standards</a> by Asaf Fulks (5th ed. 2026), &sect;5.1. Mark each criterion, and the classification updates live.</p>
+    <p class="lede">Score a proposed change to Bitcoin&rsquo;s consensus rules against a published 20-criterion readiness standard. From <a href="https://github.com/asaffulks/consensus-change-standards/raw/main/consensus_change_standards_v5.pdf" target="_blank" rel="noopener">Consensus Change Standards</a> by Asaf Fulks (6th ed. 2026), &sect;5.1. Mark each criterion, and the classification updates live.</p>
   </header>
 
   <div class="meta">
@@ -172,7 +172,7 @@
   </div>
 
   <footer>
-    <b>Consensus Change Standards: A Legal and Technical Framework for Bitcoin Protocol Governance</b>, Asaf Fulks (5th ed. 2026).
+    <b>Consensus Change Standards: A Legal and Technical Framework for Bitcoin Protocol Governance</b>, Asaf Fulks (6th ed. 2026).
     &nbsp;<a href="https://github.com/asaffulks/consensus-change-standards/raw/main/consensus_change_standards_v5.pdf" target="_blank" rel="noopener">Read the paper (free PDF)</a>
     &middot; <a href="https://github.com/asaffulks/consensus-change-standards" target="_blank" rel="noopener">Repository</a>
     &middot; <a href="https://asaffulkslaw.com/bitcoin-law/consensus-change-standards-a-framework-for-bitcoin-protocol-governance/" target="_blank" rel="noopener">asaffulkslaw.com</a><br>
@@ -310,7 +310,7 @@ document.getElementById('copy').addEventListener('click',()=>{
  const lines=[
   'Consensus Change Readiness Scorecard'+(META.prop?' — '+META.prop:''),
   (META.evalr?'Evaluator: '+META.evalr+'.  ':'')+(META.date?'Date: '+META.date+'.':''),
-  'Scored against Consensus Change Standards (Asaf Fulks, 5th ed. 2026), §5.1.',
+  'Scored against Consensus Change Standards (Asaf Fulks, 6th ed. 2026), §5.1.',
   '',
   'Result: '+t.met+'/'+t.appl+' applicable criteria met ('+pct+'%).  Classification: '+c.label.toUpperCase()+'.',
   c.note,
