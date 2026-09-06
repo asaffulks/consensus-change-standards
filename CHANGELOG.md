@@ -1,5 +1,67 @@
 # Changelog
 
+## v6 — September 2026 (Sixth Edition)
+
+Sixth Edition. Closes the BIP-110 case study on the block record: the
+mandatory-signaling window ran 8–23 August 2026 with 0 of 2,016 blocks
+signaling; the network's chain passed the proposal's activation height
+(965,664) on 5 September 2026 unenforced; and the nodes that enforced BIP-110
+ended on a chain of their own, which changed its proof-of-work function on
+30 August 2026. Every status passage is rewritten in the past tense from block
+headers, four documentary entries are added, and two defects in the shipped
+Fifth Edition are corrected.
+
+### New content
+
+- §1.3: the resolved record — 51 of 2,016 blocks (2.53%) in the final
+  voluntary period against a threshold of 1,109; 0 of 2,016 across the
+  mandatory window; the chain split at block 961,632 (the two chains identical
+  through 961,631); block 965,664 passed on 5 September 2026 with no signaling
+  and no enforcement; the minority chain's later course pointed to A.13–A.14.
+- §2.5: BIP-110's outcome entered as "Not enforced" (the deployment has no
+  timeout and no FAILED state, so "failed" would misstate the mechanism); the
+  table note rewritten on the block record. Fig. 2.1 regenerated: neutral-gray
+  "not enforced" bar, legend updated, dashed line at the forced-activation
+  height.
+- Appendix A: A.9 rewritten (the tracker's own divergence statement; captures
+  from 9 June, 12 July, 19 August mid-window, and 30 August post-window); new
+  A.11 (block-level signaling record across three retarget periods, reproducible
+  from the headers); A.12 (the proponents' post-window account, archived); A.13
+  (the fork at block level: common ancestor, both 961,632 hashes, timestamps,
+  difficulty); A.14 (the minority chain's change of proof of work — seven blocks
+  in twenty days at inherited difficulty, then BLAKE2b from block 961,640; the
+  Bitcoin Knots v29.4.1 release notes, chain-parameter constants and
+  checkpoints, and the proponents' stated reason, quoted).
+- Conclusion and §6 coordination passage re-anchored to the record.
+
+### Corrections
+
+- §2.3: SegWit's BIP-141 lock-in date was August 9, 2017 (block 479,808, the
+  first LOCKED_IN block), not August 8. Chain-verified; the Fifth Edition had
+  the wrong day.
+- Glossary: the UTXO entry printed through the page folio in the Fifth Edition
+  (printed p. 85). Fixed.
+- §1.3.A: the Fifth Edition said the mandatory period "guarantees lock-in"; the
+  window showed it does not. The guarantee is now attributed to the
+  specification. The Glossary's Speedy Trial and UASF entries carry the same
+  qualifier ("on the nodes that enforce it").
+- §1.3.D and §2.2: tense — the install-time consent requirement and the 55%
+  proposal are described as they stood, with the later removal of the consent
+  requirement recorded at A.14.
+- Appendix A introduction: scope is §1.3 and §2.5; captures are of web sources,
+  with the block-level entries standing on the headers themselves.
+
+### BIP-110 status (resolved)
+
+- Voluntary signaling peaked at 2.53% (period 476). Mandatory window (period
+  477, blocks 961,632–963,647, 8–23 August 2026 UTC): 0 of 2,016. Period 478:
+  0 of 2,016. Block 965,664: 5 September 2026, 20:32 UTC, no signaling, no
+  enforcement.
+- Chain split at 961,632. The enforcing chain produced seven blocks in twenty
+  days, then switched to BLAKE2b proof of work at block 961,640 (Bitcoin Knots
+  v29.4.1, released 2 September 2026). The paper records the fact and takes no
+  position on that chain's hashrate, economic use, or name.
+
 ## v5 — July 2026 (Fifth Edition)
 
 Fifth Edition. Delivers the §3.4 rationale publicly promised in the paper's

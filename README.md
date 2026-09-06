@@ -4,7 +4,7 @@
 
 *By Asaf Fulks, J.D. — California State Bar No. 343622*
 
-**Fifth Edition · July 2026**
+**Sixth Edition · September 2026**
 
 [![DOI](https://zenodo.org/badge/1201730460.svg)](https://doi.org/10.5281/zenodo.20651832)
 
@@ -30,22 +30,24 @@ This paper proposes a comprehensive framework — including a 20-point Consensus
 
 ## Downloads
 
-**Current — Fifth Edition (July 2026):**
+**Current — Sixth Edition (September 2026):**
 
-- [**Consensus Change Standards, Fifth Edition** (PDF)](consensus_change_standards_v5.pdf) — citation target; the front-matter *Summary for Policymakers* gives the gist up front
+- [**Consensus Change Standards, Sixth Edition** (PDF)](consensus_change_standards_v6.pdf) — citation target; the front-matter *Summary for Policymakers* gives the gist up front
 - [LaTeX source](LaTeX/consensus_change_standards.tex) — for redline contributions and direct editing
 - [Standalone scorecard](scorecard.md) ([fillable PDF](scorecard.pdf)) — the §5.1 readiness checklist, ready to apply
 - [Changelog](CHANGELOG.md) — per-revision change record
 
-The Fifth Edition states the design rationale for computing the §3.4 activation floor on the pre-activation signaling snapshot — the one input observable before the network commits — with the Bitcoin Cash difficulty-oscillation record and minority-chain persistence as evidence that post-activation corrections are not guaranteed to run smooth or one way (§3.4); adds the split-harm gradient (non-monetary data survives a split but gets harder to use; fungible value breaks outright; nothing comes through better off) and a concrete evidence-anchoring case — after a split, a Bitcoin timestamp proof invites a which-chain-counts dispute before a tribunal ever reaches the proof, and both successor chains' histories get cheaper to rewrite (Ethereum Classic's August 2020 51%-attack series) — with the author's own timestamping interest disclosed alongside the §5.4 mining disclosure (§1.4); quotes Jameson Lopp's 2026 block-size retrospective as participant corroboration on economic-node authority and off-public coordination (§2.2); corrects the witness-discount attribution (SegWit, not Taproot) and the March-2013 "most recent split" superlative against the July 2015 BIP-66 forks; tightens the §3.4 model language (most-work chain selection, single-race scoping with fork renewal named among the simplifications) and the soft-fork/reorganization Glossary entries; aligns §5.4/§6.8 wording to the framework's options-not-instructions posture; and re-anchors all BIP-110 status language to its block schedule (mandatory signaling from block 961,632; forced activation at block 965,664). See [CHANGELOG.md](CHANGELOG.md) for the full record.
+The Sixth Edition closes the BIP-110 case study on the block record: 51 of 2,016 blocks (2.53%) signaled in the final voluntary period; 0 of 2,016 signaled across the mandatory window (blocks 961,632–963,647, 8–23 August 2026); the network's chain passed the proposal's activation height, 965,664, on 5 September 2026 with no enforcement; and the nodes enforcing BIP-110 followed a chain of their own from block 961,632, which changed its proof-of-work function to BLAKE2b at block 961,640 (Bitcoin Knots v29.4.1). Appendix A gains four documentary entries (A.11–A.14: block-level signaling record, the proponents' post-window account, the fork at block level, and the minority chain's change of proof of work), every status passage is rewritten from block headers, and two Fifth-Edition defects are corrected (SegWit's lock-in date, August 9 not 8, 2017; a Glossary folio collision). See [CHANGELOG.md](CHANGELOG.md).
 
-The prior **Fourth Edition** remains available at [consensus_change_standards_v4.pdf](consensus_change_standards_v4.pdf), and the **Third Edition (v3.1)** at [consensus_change_standards_v3.1.pdf](consensus_change_standards_v3.1.pdf), for citations pinned to them. Earlier editions (First, April 2026; Second, May 2026) are preserved in git history and archived in `Old/`; check the commit log if a prior-edition citation needs to be resolved.
+The Fifth Edition stated the design rationale for computing the §3.4 activation floor on the pre-activation signaling snapshot — the one input observable before the network commits — with the Bitcoin Cash difficulty-oscillation record and minority-chain persistence as evidence that post-activation corrections are not guaranteed to run smooth or one way (§3.4); adds the split-harm gradient (non-monetary data survives a split but gets harder to use; fungible value breaks outright; nothing comes through better off) and a concrete evidence-anchoring case — after a split, a Bitcoin timestamp proof invites a which-chain-counts dispute before a tribunal ever reaches the proof, and both successor chains' histories get cheaper to rewrite (Ethereum Classic's August 2020 51%-attack series) — with the author's own timestamping interest disclosed alongside the §5.4 mining disclosure (§1.4); quotes Jameson Lopp's 2026 block-size retrospective as participant corroboration on economic-node authority and off-public coordination (§2.2); corrects the witness-discount attribution (SegWit, not Taproot) and the March-2013 "most recent split" superlative against the July 2015 BIP-66 forks; tightens the §3.4 model language (most-work chain selection, single-race scoping with fork renewal named among the simplifications) and the soft-fork/reorganization Glossary entries; aligns §5.4/§6.8 wording to the framework's options-not-instructions posture; and re-anchors all BIP-110 status language to its block schedule (mandatory signaling from block 961,632; forced activation at block 965,664). See [CHANGELOG.md](CHANGELOG.md) for the full record.
+
+The prior **Fifth Edition** remains available at [consensus_change_standards_v5.pdf](consensus_change_standards_v5.pdf), the **Fourth Edition** at [consensus_change_standards_v4.pdf](consensus_change_standards_v4.pdf), and the **Third Edition (v3.1)** at [consensus_change_standards_v3.1.pdf](consensus_change_standards_v3.1.pdf), for citations pinned to them. Earlier editions (First, April 2026; Second, May 2026) are preserved in git history and archived in `Old/`; check the commit log if a prior-edition citation needs to be resolved.
 
 ## Citing This Work
 
-> Asaf Fulks, *Consensus Change Standards: A Legal and Technical Framework for Bitcoin Protocol Governance* (5th ed. 2026), asaffulkslaw.com.
+> Asaf Fulks, *Consensus Change Standards: A Legal and Technical Framework for Bitcoin Protocol Governance* (6th ed. 2026), asaffulkslaw.com.
 
-Every tagged release is archived on Zenodo. Concept DOI (always resolves to the latest version): [10.5281/zenodo.20651832](https://doi.org/10.5281/zenodo.20651832). This edition's version DOI: [10.5281/zenodo.21327195](https://doi.org/10.5281/zenodo.21327195); the Fourth Edition's is [10.5281/zenodo.20685221](https://doi.org/10.5281/zenodo.20685221). The paper is also posted on SSRN as a working paper: [ssrn.com/abstract=7115158](https://ssrn.com/abstract=7115158).
+Every tagged release is archived on Zenodo. Concept DOI (always resolves to the latest version): [10.5281/zenodo.20651832](https://doi.org/10.5281/zenodo.20651832). This edition's version DOI is minted by Zenodo when the `v6` release is tagged (this line is updated then); the Fifth Edition's is [10.5281/zenodo.21327195](https://doi.org/10.5281/zenodo.21327195) and the Fourth Edition's is [10.5281/zenodo.20685221](https://doi.org/10.5281/zenodo.20685221). The paper is also posted on SSRN as a working paper: [ssrn.com/abstract=7115158](https://ssrn.com/abstract=7115158).
 
 Machine-readable citation metadata lives in [`CITATION.cff`](CITATION.cff) (GitHub's "Cite this repository" button reads it). Scorings published against this framework should cite the edition and version evaluated against (see Appendix B.4 of the paper), so that results remain comparable as the framework is revised.
 
