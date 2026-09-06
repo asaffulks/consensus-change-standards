@@ -3,19 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* pre-paint theme (light default) — no flash; shares 'ccs-theme' with the landing page */
+(function(){try{var t=localStorage.getItem('ccs-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
 <title>Consensus Change Readiness Scorecard — Bitcoin protocol governance</title>
 <meta name="description" content="Score a proposed Bitcoin consensus change against a 20-criterion readiness standard. From Consensus Change Standards (Asaf Fulks, 5th ed. 2026).">
+<meta name="author" content="Asaf Fulks">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#f6f7f9">
+<link rel="canonical" href="https://consensuschange.org/scorecard/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96x96.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Consensus Change Standards">
+<meta property="og:title" content="Consensus Change Readiness Scorecard">
+<meta property="og:description" content="Score a proposed Bitcoin consensus change against the 20-criterion readiness standard, live in your browser. Taproot and BIP-110 preloaded.">
+<meta property="og:url" content="https://consensuschange.org/scorecard/">
+<meta property="og:image" content="https://consensuschange.org/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://consensuschange.org/assets/og.png">
 <style>
   :root{
+    color-scheme:light;
     --bg:#f6f7f9; --card:#ffffff; --ink:#1a1d21; --mut:#5b6470; --line:#e2e6ea;
     --orange:#f7931a; --orange-d:#c9760b;
     --green:#2e9b57; --yellow:#d9a400; --amber:#e8833a; --red:#d23b3b;
+    --num-bg:#eef1f4; --met-bg:#f4fbf6; --met-border:#bfe3cd; --seg-no-bg:#eceff2; --disc-bg:#ffffff;
     --shadow:0 1px 3px rgba(20,24,30,.06),0 6px 24px rgba(20,24,30,.05);
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#0d1117; --card:#161b22; --ink:#e6edf3; --mut:#8b949e; --line:#2b3340;
+    --orange:#f7931a; --orange-d:#ffab3d;
+    --green:#3fb950; --yellow:#d29922; --amber:#e8833a; --red:#f85149;
+    --num-bg:#232b36; --met-bg:#132018; --met-border:#2c5a3c; --seg-no-bg:#2a3340; --disc-bg:#161b22;
+    --shadow:0 1px 3px rgba(0,0,0,.4),0 8px 30px rgba(0,0,0,.35);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--ink);
-    font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.5;font-size:16px}
+    font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.5;font-size:16px;
+    transition:background-color .2s ease,color .2s ease}
+
+  /* theme toggle (shares the 'ccs-theme' preference with the landing page) */
+  .theme-toggle{position:fixed;top:12px;right:14px;z-index:40;width:38px;height:38px;border-radius:9px;
+    border:1px solid var(--line);background:var(--card);color:var(--mut);box-shadow:var(--shadow);
+    display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;
+    transition:color .15s ease,border-color .15s ease}
+  .theme-toggle:hover{color:var(--orange-d);border-color:var(--orange)}
+  .theme-toggle svg{width:18px;height:18px}
+  .theme-toggle .ico-sun{display:none}
+  :root[data-theme="dark"] .theme-toggle .ico-sun{display:inline}
+  :root[data-theme="dark"] .theme-toggle .ico-moon{display:none}
   a{color:var(--orange-d);text-decoration:none}
   a:hover{text-decoration:underline}
   .wrap{max-width:920px;margin:0 auto;padding:28px 18px 90px}
@@ -61,9 +101,9 @@
   .cat h2 .sub{font-size:13px;color:var(--mut);font-weight:600}
   .row{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
     border-radius:11px;padding:12px 14px;margin-top:8px;transition:.12s}
-  .row.met{border-color:#bfe3cd;background:#f4fbf6}
+  .row.met{border-color:var(--met-border);background:var(--met-bg)}
   .row.na{opacity:.6}
-  .num{flex:0 0 26px;height:26px;border-radius:7px;background:#eef1f4;color:var(--mut);
+  .num{flex:0 0 26px;height:26px;border-radius:7px;background:var(--num-bg);color:var(--mut);
     font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
   .row.met .num{background:var(--green);color:#fff}
   .ctext{flex:1;font-size:14.5px;padding-top:2px}
@@ -72,12 +112,12 @@
     font-weight:700;cursor:pointer;border-left:1px solid var(--line)}
   .seg button:first-child{border-left:0}
   .seg button.on[data-v="met"]{background:var(--green);color:#fff}
-  .seg button.on[data-v="no"]{background:#eceff2;color:var(--ink)}
+  .seg button.on[data-v="no"]{background:var(--seg-no-bg);color:var(--ink)}
   .seg button.on[data-v="na"]{background:#6b7280;color:#fff}
 
   footer{margin-top:34px;border-top:1px solid var(--line);padding-top:18px;color:var(--mut);font-size:13px;line-height:1.6}
   footer b{color:var(--ink)}
-  .disc{background:#fff;border:1px solid var(--line);border-radius:11px;padding:14px 16px;margin-top:20px;font-size:13px;color:var(--mut)}
+  .disc{background:var(--disc-bg);border:1px solid var(--line);border-radius:11px;padding:14px 16px;margin-top:20px;font-size:13px;color:var(--mut)}
   .disc b{color:var(--ink)}
 
   @media(max-width:640px){
@@ -90,6 +130,10 @@
 </style>
 </head>
 <body>
+<button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle light / dark">
+  <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.7 1.7M17.6 17.6l1.7 1.7M19.1 4.9l-1.7 1.7M6.4 17.6l-1.7 1.7"/></svg>
+  <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg>
+</button>
 <div class="wrap">
 
   <header class="top">
@@ -294,5 +338,24 @@ document.getElementById('copy').addEventListener('click',()=>{
 
 render();update();
 </script>
+
+<script>/* theme toggle — light default; shares 'ccs-theme' with the landing */
+(function(){
+  var root=document.documentElement,
+      btn=document.getElementById('theme-toggle'),
+      meta=document.querySelector('meta[name="theme-color"]');
+  function cur(){return root.getAttribute('data-theme')==='dark'?'dark':'light';}
+  function apply(t){
+    if(t==='dark')root.setAttribute('data-theme','dark');else root.removeAttribute('data-theme');
+    if(btn)btn.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode');
+    if(meta)meta.setAttribute('content',t==='dark'?'#0d1117':'#f6f7f9');
+  }
+  apply(cur());
+  if(btn)btn.addEventListener('click',function(){
+    var t=cur()==='dark'?'light':'dark';
+    try{localStorage.setItem('ccs-theme',t);}catch(e){}
+    apply(t);
+  });
+})();</script>
 </body>
 </html>
