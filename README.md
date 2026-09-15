@@ -47,7 +47,7 @@ The prior **Fifth Edition** remains available at [consensus_change_standards_v5.
 
 > Asaf Fulks, *Consensus Change Standards: A Legal and Technical Framework for Bitcoin Protocol Governance* (6th ed. 2026), asaffulkslaw.com.
 
-Every tagged release is archived on Zenodo. Concept DOI (always resolves to the latest version): [10.5281/zenodo.20651832](https://doi.org/10.5281/zenodo.20651832). This edition's version DOI is minted by Zenodo when the `v6` release is tagged (this line is updated then); the Fifth Edition's is [10.5281/zenodo.21327195](https://doi.org/10.5281/zenodo.21327195) and the Fourth Edition's is [10.5281/zenodo.20685221](https://doi.org/10.5281/zenodo.20685221). The paper is also posted on SSRN as a working paper: [ssrn.com/abstract=7115158](https://ssrn.com/abstract=7115158).
+Every tagged release is archived on Zenodo. Concept DOI (always resolves to the latest version): [10.5281/zenodo.20651832](https://doi.org/10.5281/zenodo.20651832). This edition's version DOI is [10.5281/zenodo.22776202](https://doi.org/10.5281/zenodo.22776202); the Fifth Edition's is [10.5281/zenodo.21327195](https://doi.org/10.5281/zenodo.21327195) and the Fourth Edition's is [10.5281/zenodo.20685221](https://doi.org/10.5281/zenodo.20685221). The paper is also posted on SSRN as a working paper: [ssrn.com/abstract=7115158](https://ssrn.com/abstract=7115158).
 
 Machine-readable citation metadata lives in [`CITATION.cff`](CITATION.cff) (GitHub's "Cite this repository" button reads it). Scorings published against this framework should cite the edition and version evaluated against (see Appendix B.4 of the paper), so that results remain comparable as the framework is revised.
 

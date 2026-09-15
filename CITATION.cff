@@ -6,7 +6,7 @@ authors:
     given-names: Asaf
     orcid: "https://orcid.org/0009-0000-3796-0476"
 version: "6.0"
-date-released: 2026-09-08
+date-released: 2026-09-09
 url: "https://asaffulkslaw.com"
 repository-code: "https://github.com/asaffulks/consensus-change-standards"
 doi: 10.5281/zenodo.20651832
@@ -14,6 +14,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.20651832"
     description: "Concept DOI (Zenodo) — resolves to the latest archived release"
+  - type: doi
+    value: "10.5281/zenodo.22776202"
+    description: "Version DOI (Zenodo) — Sixth Edition"
   - type: doi
     value: "10.5281/zenodo.21327195"
     description: "Version DOI (Zenodo) — Fifth Edition"
