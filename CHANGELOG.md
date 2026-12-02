@@ -1,5 +1,43 @@
 # Changelog
 
+## v7 — December 2026 (Seventh Edition)
+
+Seventh Edition. Corrects the §3.4 chain-split risk model and the legal and
+technical statements an independent review found wrong; the framework's
+thresholds and scores are unchanged.
+
+### Corrections
+
+- §3.4 risk model: earlier editions computed the chance that a separately mined
+  non-enforcing chain ever leads by six blocks, ((1−E)/E)^6, and read it in the
+  wrong direction. Legacy miners rejoin the enforcing chain whenever it leads,
+  so the risk is a stream of short races; the losses fall on nodes that did not
+  upgrade. New exact formula for one race, exact Markov-chain figures over
+  2,016 blocks (55%: practically certain, about thirty six-block
+  reorganizations; 90%: about 0.13; 95%: about 0.003; worst case), and a
+  redrawn Figure 3.1. The abstract, policymaker summary, §1.3, §1.5, §3.4 box,
+  §5.1 red flags, and §5.3 counter-scoring use the corrected figures. The
+  statements that 90% is effectively riskless and that the gap spans factors
+  of millions are withdrawn.
+- §4.1: assumption of risk restated under Knight v. Jewett (primary = no duty;
+  secondary = comparative fault).
+- §4.0, §5.2: the fork cases Archer v. Coinbase (Cal. Ct. App. 2020), United
+  American Corp. v. Bitmain (S.D. Fla. 2021), and BSV Claims Ltd v Bittylicious
+  Ltd [2025] EWCA Civ 661 added; "no chain split has produced litigation with
+  reported opinions" withdrawn.
+- §4.6: Caparo read after Robinson v Chief Constable of West Yorkshire Police
+  [2018] UKSC 4; §1.5: Tulip Trading described as a decision that the claims
+  could go to trial, discontinued in 2024.
+- Technical: Taproot's test-network exposure (months, not years); reversing a
+  soft fork is a hard fork; replay protection matters in any lasting split;
+  BIP-148's role stated as contested; BIP-66's 2015 fork noted under the
+  threshold pattern; emergency hard-fork commitments made by each operator on
+  its own judgment.
+- Plainer abstract and Chapter 1 opening; the lawsuit-oriented framing in
+  §§1.4, 4.0, 4.1, and 5.2 softened.
+- References: Rosenfeld (2014) and Grunspan and Pérez-Marco removed (no longer
+  cited); Archer, Bitmain, Knight, BSV Claims, and Robinson added.
+
 ## v6 — September 2026 (Sixth Edition)
 
 Sixth Edition. Closes the BIP-110 case study on the block record: the
