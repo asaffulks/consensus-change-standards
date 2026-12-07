@@ -1,13 +1,13 @@
 # Consensus Change Readiness Checklist — Scorecard
 
 From Asaf Fulks, *Consensus Change Standards: A Legal and Technical Framework
-for Bitcoin Protocol Governance* (7th ed. 2026), §5.1. A fillable PDF
+for Bitcoin Protocol Governance* (8th ed. 2026), §5.1. A fillable PDF
 version is available in this repository as `scorecard.pdf`.
 
 **Proposal evaluated:** ____________________
 **Evaluator:** ____________________
 **Date:** ____________________
-**Edition evaluated against:** 7th ed. (2026)
+**Edition evaluated against:** 8th ed. (2026)
 
 > **Scope note.** The checklist evaluates scheduled consensus-change
 > proposals. A genuine emergency hard fork (§3.7, subtype 4b) cannot, by
@@ -42,11 +42,11 @@ No other not-applicable scoring is permitted.
 
 | # | Criterion | Met | Not | N/A |
 |---|-----------|:---:|:---:|:---:|
-| 6 | ≥ 3 expert reviewers from distinct organizations; prior collaboration disclosed. | ☐ | ☐ | — |
+| 6 | ≥ 5 reviewers, each with prior public review (comments or ACKs) on merged consensus-critical changes, from ≥ 3 distinct organizations; ACKs public and tied to the reviewed commit; prior collaboration disclosed. | ☐ | ☐ | — |
 | 7 | Comprehensive unit, integration, and regression tests. | ☐ | ☐ | — |
 | 8 | Test-network deployment (signet or testnet) ≥ 3 months; deactivation tested if sunset included. | ☐ | ☐ | — |
 | 9 | Fuzzing and adversarial testing performed. | ☐ | ☐ | — |
-| 10 | Named human reviewer attests comprehension of consensus-critical code. | ☐ | ☐ | — |
+| 10 | ≥ 2 of those reviewers each publish a written analysis of the consensus-critical changes (rule changes, edge cases, failure modes) and answer questions on it in public. | ☐ | ☐ | — |
 
 ## C. Activation Safety
 

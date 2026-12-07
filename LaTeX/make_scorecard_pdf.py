@@ -1,6 +1,6 @@
 # make_scorecard_pdf.py -> ../scorecard.pdf
 # Standalone fillable (AcroForm) scorecard for the Consensus Change Readiness
-# Checklist, 7th ed. (2026), section 5.1. Real checkbox/text widgets.
+# Checklist, 8th ed. (2026), section 5.1. Real checkbox/text widgets.
 import fitz
 
 PAGE_W, PAGE_H = 612, 792  # US Letter
@@ -16,11 +16,11 @@ CRITERIA = [
         (5, 'Rollback procedure; self-executing sunset if labeled "temporary."', False),
     ]),
     ("B. Code Quality", [
-        (6, ">= 3 expert reviewers from distinct organizations; prior collaboration disclosed.", False),
+        (6, ">= 5 reviewers with prior consensus-critical review, >= 3 orgs; commit-tied public ACKs; collaboration disclosed.", False),
         (7, "Comprehensive unit, integration, and regression tests.", False),
         (8, "Signet/testnet deployment >= 3 months; deactivation tested if sunset included.", False),
         (9, "Fuzzing and adversarial testing performed.", False),
-        (10, "Named human reviewer attests comprehension of consensus-critical code.", False),
+        (10, ">= 2 of those reviewers publish a written analysis and answer questions on it in public.", False),
     ]),
     ("C. Activation Safety", [
         (11, "Miner-signaling threshold (where used) >= 90%.", True),
@@ -45,7 +45,7 @@ y = MT
 page.insert_text((ML, y), "Consensus Change Readiness Checklist", fontname=SERIF_B, fontsize=15)
 y += 16
 page.insert_text((ML, y),
-                 "Fulks, Consensus Change Standards (7th ed. 2026), Sec. 5.1  |  CC BY 4.0",
+                 "Fulks, Consensus Change Standards (8th ed. 2026), Sec. 5.1  |  CC BY 4.0",
                  fontname=SERIF_I, fontsize=8.5, color=(0.25, 0.25, 0.25))
 y += 18
 
@@ -122,7 +122,7 @@ page.insert_text((ML, y + 9),
                  "Publish the scoring with its evidentiary basis (Sec. 5.3); cite the edition evaluated against (App. B.4).",
                  fontname=SERIF_I, fontsize=8.5, color=(0.25, 0.25, 0.25))
 
-doc.set_metadata({"title": "Consensus Change Readiness Checklist (7th ed.)",
+doc.set_metadata({"title": "Consensus Change Readiness Checklist (8th ed.)",
                   "author": "Asaf Fulks"})
 doc.save("../scorecard.pdf")
 print("scorecard.pdf written, fields:", len(list(page.widgets())))

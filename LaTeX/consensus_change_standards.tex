@@ -46,7 +46,7 @@
 \usepackage{placeins}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{
-  pdftitle={Consensus Change Standards: A Legal and Technical Framework for Bitcoin Protocol Governance (7th ed.)},
+  pdftitle={Consensus Change Standards: A Legal and Technical Framework for Bitcoin Protocol Governance (8th ed.)},
   pdfauthor={Asaf Fulks},
   pdfsubject={Bitcoin Protocol Governance},
   pdfcreator={The Forum Press},
@@ -259,7 +259,7 @@ The author is a practicing litigator, solo Bitcoin miner, full node operator, an
 {\fontsize{14}{18}\selectfont\itshape A Legal and Technical Framework\\for Bitcoin Protocol Governance}
 
 \vspace{1.0cm}
-{\large Seventh Edition --- December 2026}
+{\large Eighth Edition --- December 2026}
 
 \vspace{2cm}
 {\large WRITTEN BY}
@@ -299,6 +299,7 @@ Copyright \copyright{} 2026 by Asaf Fulks. All rights reserved subject to the li
 Full license terms: \href{https://creativecommons.org/licenses/by/4.0}{\nolinkurl{creativecommons.org/licenses/by/4.0}}
 
 \vspace{0.8cm}
+Eighth Edition, December 2026\\
 Seventh Edition, December 2026\\
 Sixth Edition, September 2026\\
 Fifth Edition, July 2026\\
@@ -313,7 +314,7 @@ California \textbar{} \href{https://theforumpress.com}{\nolinkurl{theforumpress.
 Available at: \href{https://asaffulkslaw.com}{\nolinkurl{asaffulkslaw.com}}
 
 \vspace{0.6cm}
-\textbf{Cite as:} Asaf Fulks, \textit{Consensus Change Standards: A Legal and Technical Framework for Bitcoin Protocol Governance} (7th ed.~2026), \href{https://asaffulkslaw.com}{\nolinkurl{asaffulkslaw.com}}.
+\textbf{Cite as:} Asaf Fulks, \textit{Consensus Change Standards: A Legal and Technical Framework for Bitcoin Protocol Governance} (8th ed.~2026), \href{https://asaffulkslaw.com}{\nolinkurl{asaffulkslaw.com}}.
 
 \vspace{0.8cm}
 \ccsnoticedisclaimer
@@ -644,7 +645,7 @@ Any change that old nodes would reject. Hard forks carry the highest risk of per
 
 The activation client for any consensus change must meet the following code quality standards before activation signaling begins:
 
-\reqitem{A.}{Diverse independent review.} The reference implementation must be reviewed by at least three developers whose primary organizational affiliations differ from each other and from the proposal's authors. ``Organizational affiliation'' for this purpose means current or recent (past 24 months) employer or material funding source. Reviewers must publicly disclose any prior collaboration with the proposal's authors\,---\,co-authorship on prior BIPs or papers, joint employment, or shared funding. Disclosure does not disqualify; it makes the relationship legible. The standard is diverse independent perspectives, not pristine isolation, which is unachievable in a small developer community and weaponizable when claimed. Reviewers should have demonstrated competence in Bitcoin protocol development, shown by prior contributions to Bitcoin Core, Bitcoin Knots, or another consensus-compatible implementation.
+\reqitem{A.}{Diverse experienced review.} The reference implementation must be reviewed by at least five developers drawn from at least three distinct organizational affiliations. ``Organizational affiliation'' for this purpose means current or recent (past 24 months) employer or material funding source. Each reviewer must have a prior public record of review (comments or ACKs) on merged consensus-critical changes, and each ACK must be public and tied to the specific commit reviewed, so that the count cannot be met by drive-by approvals. Reviewers must publicly disclose any prior collaboration with the proposal's authors\,---\,co-authorship on prior BIPs or papers, joint employment, or shared funding. Disclosure does not disqualify; it makes the relationship legible. A relationship already on the public record (a BIP author line, a published employer or grant) counts as disclosed. The standard is diverse independent perspectives, not pristine isolation, which is unachievable in a small developer community and weaponizable when claimed. The floor is a minimum that Taproot cleared: after a seven-week structured review of the draft BIPs 340--342 (3 November to 21 December 2019) whose study groups listed about 160 participants, the final commit of Bitcoin Core PR \#19953 drew nine public ACKs: seven before the merge and two in the five days after it. Seven of the nine came from reviewers with prior review on merged consensus-critical changes, from at least four organizations (Blockstream, Chaincode, and Square Crypto and Paradigm grantees). Five of those seven were not BIP authors, from at least three organizations. Their employers, grants and BIP co-authorships were on the public record.
 
 \reqitem{B.}{Test coverage.} The reference implementation must include unit tests covering all new validation rules, integration tests demonstrating compatibility with existing valid transactions, and regression tests for all identified edge cases. Test results must be publicly reproducible.
 
@@ -652,7 +653,7 @@ The activation client for any consensus change must meet the following code qual
 
 \reqitem{D.}{Fuzzing and adversarial testing.} The reference implementation should be subjected to automated fuzzing and adversarial testing to identify vulnerabilities that could be exploited during or after activation. This is particularly important for proposals that restrict transaction types, as attackers may attempt to craft transactions that exploit ambiguities in the new rules.
 
-\reqitem{E.}{Reviewer comprehension.} Every change to consensus-critical code must be reviewed by at least one named human reviewer who publicly attests that they understand the change and can defend its correctness against technical challenge. This requirement applies regardless of the code's origin\,---\,whether authored by humans, generated by AI tools, or adapted from prior proposals. AI-generated code in consensus-critical software is analogous to AI-generated legal filings: the tool can accelerate production, but the professional remains responsible for the output's correctness. The framework does not try to police the origin of code, which is undetectable on inspection; it requires named accountable reviewers to understand the code, which is testable in any review forum. Authors and reviewers are welcome to disclose AI involvement voluntarily for transparency, but the load-bearing requirement is reviewer comprehension, not origin disclosure.
+\reqitem{E.}{Demonstrated comprehension.} At least two of the reviewers counted under \sect{3.3}.A must each publish a written analysis of the consensus-critical changes\,---\,the rule changes, their edge cases, and their failure modes\,---\,and answer questions on it in a public forum. A bare attestation is cheap; an analysis defended under public questioning is checkable by anyone. For Taproot, two of the reviewers who ACKed the final commit met it: Anthony Towns wrote the weekly notes for the 2019 structured review and Jonas Nick published an analysis of x-only public keys, and both answered questions in the review's public IRC sessions. Both are also BIP co-authors reviewing an implementation written by others, which the floor counts; Nick's ACK and analysis both cover the BIP 340 code. Non-author analysis also existed (John Newbery's Bitcoin Core PR Review Club sessions on PRs \#17977 and \#19953, July to October 2020, with written notes and logged Q\&A), but he did not ACK the final commit, so it is not counted here. This requirement applies regardless of the code's origin\,---\,whether authored by humans, generated by AI tools, or adapted from prior proposals. AI-generated code in consensus-critical software is analogous to AI-generated legal filings: the tool can accelerate production, but the professional remains responsible for the output's correctness. The framework does not try to police the origin of code, which is undetectable on inspection; it requires named accountable reviewers to understand the code, which is testable in any review forum. Authors and reviewers are welcome to disclose AI involvement voluntarily for transparency, but the load-bearing requirement is comprehension shown in public, not origin disclosure.
 
 These requirements are not written on a blank slate. Bitcoin Core's existing review discipline already enforces much of what this section formalizes: concept and approach review, then code-level acknowledgment, with merge reserved to a maintainer only once peer review has surfaced rough consensus, and a markedly higher bar applied to consensus-critical code. A change that has earned that scrutiny will satisfy most of these standards as a byproduct. The framework's contribution is to extend that discipline from the codebase to the activation campaign, where it has historically been absent: a client can be forked, promoted, and bundled into a release stream entirely outside the review process that governs the reference implementation\,---\,which is exactly what happened with BIP-110. Two structural facts bound what these requirements can achieve, and both should be stated plainly. The pool of reviewers competent to evaluate consensus-critical code is small and concentrated, which is why the standard is diverse independent perspective rather than the unreachable ideal of complete independence. And the network's reliance on a single dominant implementation is itself a systemic governance risk that no review standard removes; the diverse-review requirement mitigates that concentration at the margin, by ensuring consensus-critical changes are not validated solely from within one project, but it does not pretend to solve a monoculture that is a property of the ecosystem rather than of any single proposal.
 
@@ -819,7 +820,7 @@ The standards for subtype 4b are not lenient versions of Category 4's; they are 
 
 \reqitem{A.}{Documented evidence of the trigger.} The proposal must identify the specific failure mode, the timeline within which the failure becomes operational, and the technical basis for the timeline. ``Critical vulnerability'' without published technical detail is not sufficient.
 
-\reqitem{B.}{Compressed expert-led review.} The review timeline is calibrated to the threat. The standards of \sect{3.3} (Code Audit Requirements) apply\,---\,at least three reviewers from distinct organizational affiliations, named human comprehension attestation, testnet deployment\,---\,and the required duration is the minimum that lets these standards be met, typically weeks to months depending on the threat's timeline.
+\reqitem{B.}{Compressed expert-led review.} The review timeline is calibrated to the threat. The standards of \sect{3.3} (Code Audit Requirements) apply\,---\,at least five experienced reviewers from at least three organizational affiliations, published analysis defended in public, testnet deployment\,---\,and the required duration is the minimum that lets these standards be met, typically weeks to months depending on the threat's timeline.
 
 \reqitem{C.}{Near-unanimous infrastructure coordination at the activation moment.} Major exchanges, custodians, payment processors, and mining pools must each publicly commit to the activation timeline, each on its own judgment. Soft commitments are insufficient; the commitments must be broad enough that a chain split does not produce a viable competing chain.
 
@@ -850,7 +851,7 @@ Chapter 3 sets seven gates a change should clear before anyone considers activat
     \item a hard fork\,---\,five years if scheduled, or a threat-calibrated fast track for a genuine emergency (\sect{3.7}).
   \end{itemize}
   The floors are sized to how long the network actually takes to upgrade, not picked for effect.
-  \item \textbf{Independent review} (\sect{3.3}). At least three developers from different organizations, with any prior collaboration disclosed\,---\,diverse perspectives, not pristine isolation.
+  \item \textbf{Independent review} (\sect{3.3}). At least five developers with prior consensus-review records, from at least three organizations, with any prior collaboration disclosed\,---\,diverse perspectives, not pristine isolation.
   \item \textbf{A safe activation threshold} (\sect{3.4}). Ninety-percent miner signaling at the floor; below eighty is dangerous, below sixty reckless.
   \item \textbf{A chain-split risk assessment} (\sect{3.5}). Who holds the hashrate, whether economic nodes are on board, the rationale for any absent replay protection, and a written contingency plan.
   \item \textbf{A self-executing sunset} (\sect{3.6}). Anything called ``temporary'' must expire on its own at a set block height\,---\,otherwise it is permanence with extra steps.
@@ -1038,11 +1039,11 @@ A proposal that trips one flag may still merit serious consideration; tripping t
 
 \subsection*{B. Code Quality}
 \begin{enumerate}\setcounter{enumi}{5}
-  \item Has the reference implementation been reviewed by at least three developers with demonstrated Bitcoin protocol expertise, drawn from distinct organizational affiliations, with any prior collaboration with the proposal's authors publicly disclosed?
+  \item Has the reference implementation been reviewed by at least five developers, each with prior public review on merged consensus-critical changes, drawn from at least three organizational affiliations, with commit-specific public ACKs and any prior collaboration with the proposal's authors publicly disclosed?
   \item Does the reference implementation include comprehensive unit, integration, and regression tests?
   \item Has the activation client been deployed on a public test network (signet or testnet) for at least three months, with successful deactivation tested if a sunset clause is included?
   \item Has the code been subjected to fuzzing and adversarial testing?
-  \item Has every change to consensus-critical code been attested as understood by at least one named human reviewer who can defend its correctness?
+  \item Have at least two of those reviewers each published a written analysis of the consensus-critical changes (rule changes, edge cases, failure modes) and answered questions on it in public?
 \end{enumerate}
 
 \subsection*{C. Activation Safety}
@@ -1084,11 +1085,11 @@ A proposal that trips one flag may still merit serious consideration; tripping t
 5 & Rollback procedure; self-executing sunset if labeled ``temporary.'' & $\square$ & $\square$ \\
 \addlinespace[4pt]
 \multicolumn{4}{@{}l}{\textit{B. Code Quality}} \\
-6 & $\geq 3$ expert reviewers from distinct organizations; prior collaboration disclosed. & $\square$ & $\square$ \\
+6 & $\geq 5$ reviewers with prior review on merged consensus-critical changes, from $\geq 3$ organizations; ACKs public and tied to the reviewed commit; prior collaboration disclosed. & $\square$ & $\square$ \\
 7 & Comprehensive unit, integration, and regression tests. & $\square$ & $\square$ \\
 8 & Test-network deployment (signet or testnet) $\geq 3$ months; deactivation tested if sunset included. & $\square$ & $\square$ \\
 9 & Fuzzing and adversarial testing performed. & $\square$ & $\square$ \\
-10 & Named human reviewer attests comprehension of consensus-critical code. & $\square$ & $\square$ \\
+10 & $\geq 2$ of those reviewers each publish a written analysis (rule changes, edge cases, failure modes) and answer questions on it in public. & $\square$ & $\square$ \\
 \addlinespace[4pt]
 \multicolumn{4}{@{}l}{\textit{C. Activation Safety}} \\
 11 & Miner-signaling threshold (where used) $\geq 90\%$. & $\square$ & $\square$ \\
@@ -1175,7 +1176,7 @@ The remaining fuzzy elements in the scorecard's earlier criteria are anchored as
 
 ``All affected transaction types, scripts, and use cases'' (criterion 3) is reasonably evidenced by an explicit enumeration of every transaction type, opcode, and script pattern that becomes invalid or restricted under the change, together with a quantitative estimate of the affected on-chain population (UTXO count, value at risk, or comparable measure).
 
-``Three expert reviewers from distinct organizational affiliations'' (criterion 6) draws on two fuzzy elements. ``Expert'' is reasonably evidenced by at least one merged contribution to a consensus-compatible Bitcoin implementation, or by published technical analysis of Bitcoin consensus mechanics. ``Distinct organizational affiliation'' follows the standard of \sect{3.3}.A: current or recent (past 24 months) employer or material funding source, differing across reviewers and from the proposal's authors.
+``Five experienced reviewers from at least three organizations'' (criterion 6) draws on two elements. ``Experienced'' is evidenced by a prior public review (comment or ACK) on a merged consensus-critical change. ``Organizational affiliation'' follows the standard of \sect{3.3}.A: current or recent (past 24 months) employer or material funding source, with any prior collaboration with the proposal's authors disclosed.
 
 ``Comprehensive unit, integration, and regression tests'' (criterion 7) is reasonably evidenced by test coverage of every new validation rule, every interaction with existing rules, and every identified edge case. Test results must be publicly reproducible by parties other than the implementation's authors.
 
@@ -1222,11 +1223,11 @@ The scoring below applies the heuristic anchors of \sect{5.3} and follows the fr
 
 \multicolumn{4}{@{}l}{\textit{B. Code Quality}} \\
 \addlinespace[2pt]
-6 & $\geq 3$ expert reviewers, distinct organizations & $\checkmark$ Multi-year review across Bitcoin Core, academic cryptography, and other consensus-compatible implementations & $\times$ Customary review burden not met; reviewer affiliations not documented (\sect{1.3}) \\
+6 & $\geq 5$ experienced reviewers, $\geq 3$ organizations & $\checkmark$ After a seven-week structured review (about 160 participants), final commit of Bitcoin Core PR \#19953 drew nine public ACKs, seven from reviewers with prior consensus review (Blockstream, Chaincode, Square Crypto and Paradigm grantees), five of them non-authors & $\times$ Customary review burden not met; reviewer affiliations not documented (\sect{1.3}) \\
 7 & Comprehensive unit, integration, regression tests & $\checkmark$ Full test coverage merged into Bitcoin Core's test suite & $\times$ Client released with known bugs per \sect{1.3} \\
 8 & Test network (signet/testnet) $\geq 3$ months; deactivation tested if sunset & $\checkmark$ Months of signet and testnet deployment, well over the three-month minimum & $\times$ Six-week proposal-to-client timeline; sunset deactivation not demonstrably tested \\
 9 & Fuzzing and adversarial testing & $\checkmark$ Bitcoin Core fuzzing infrastructure exercised on Taproot consensus code & $\times$ Fuzzing not documented \\
-10 & Named reviewer comprehension attestation & $\checkmark$ Multiple named reviewers attested comprehension across years of public review & $\times$ No comparable attestation documented \\
+10 & Published analysis defended in public ($\geq 2$ reviewers) & $\checkmark$ Reviewers Towns (2019 structured-review notes) and Nick (x-only key analysis) answered questions in the review's public IRC sessions & $\times$ No comparable published analysis documented \\
 \addlinespace[4pt]
 
 \multicolumn{4}{@{}l}{\textit{C. Activation Safety}} \\
@@ -1255,7 +1256,7 @@ The scoring below applies the heuristic anchors of \sect{5.3} and follows the fr
 
 \medskip
 
-Taproot's three excluded criteria reflect inapplicability, not defects: criterion 12 is structural (Taproot deployed as a MASF), and criteria 19 and 20 are temporal (no published readiness standard existed in 2021). On the seventeen criteria applicable to it, Taproot scores 17/17\,---\,Green\,---\,and frequently far above the framework's floors: review period (years against a twelve-month minimum), reviewer breadth (a multi-organization community against a three-reviewer minimum), and test-network exposure (months of signet deployment against a three-month minimum).
+Taproot's three excluded criteria reflect inapplicability, not defects: criterion 12 is structural (Taproot deployed as a MASF), and criteria 19 and 20 are temporal (no published readiness standard existed in 2021). On the seventeen criteria applicable to it, Taproot scores 17/17\,---\,Green\,---\,and frequently far above the framework's floors: review period (years against a twelve-month minimum), reviewer breadth (about 160 structured-review participants and nine public ACKs on the final commit against a five-reviewer minimum), and test-network exposure (months of signet deployment against a three-month minimum).
 
 BIP-110's three ``Met'' results (criterion 2, technical specification; criterion 4, activation mechanism; criterion 5, self-executing sunset) sit entirely within the Proposal Quality category and reflect nothing more than the existence of a proposal document, a defined activation procedure, and a sunset block height. Every criterion in Code Quality, Activation Safety, and Community Process is not met, as are the remaining two Proposal Quality criteria (problem-statement empirical grounding and backward-compatibility analysis). The 3/20 score places the proposal in the Red band of \sect{5.2}, with the responses listed there available to stakeholders who reach that conclusion: public documentation of the deficiencies, independent decisions by economic nodes to refuse to recognize the activated chain as ``Bitcoin'' for contracts and deposits, running non-signaling node software, and publishing a contingency plan if activation proceeds anyway.
 
@@ -1440,7 +1441,7 @@ The framework's case study should meet the framework's own documentary standard.
 
 The framework becomes useful the day an operator can adopt it without drafting from scratch. The clauses below are starting points, written to be applied unilaterally\,---\,each operator to its own independent judgment\,---\,consistent with \sect{5.2}'s antitrust note. They are illustrative drafting for adaptation by qualified counsel, not legal advice, and they create no obligation to act in concert with any other party. An operator adopting any clause below cites the readiness criteria (\sect{5.1}) as one risk-management input to its own decision; it takes no position on, and assumes no role in, the liability analysis of Section~4, which addresses a proponent's exposure for shipping past a documented finding, not the operator's recognition decision. A standalone scorecard (\texttt{scorecard.md} and a fillable PDF) is maintained in the companion repository at \href{https://github.com/asaffulks/consensus-change-standards}{\nolinkurl{github.com/asaffulks/consensus-change-standards}}.
 
-\reqitem{B.1}{Recognition policy (exchange / custodian).} ``[Operator] evaluates proposed changes to the Bitcoin consensus rules against the Consensus Change Readiness Checklist (Fulks, \textit{Consensus Change Standards} (7th ed.~2026), \sect{5.1}) as one input to its independent listing, custody, deposit-crediting, and contract-denomination decisions. A proposal that has not been publicly scored, or that scores below the Yellow band, weighs heavily against recognition as `Bitcoin' for those purposes in [Operator]'s own independent assessment, which [Operator] makes for itself and may revisit as the proposal's record develops. This policy is adopted and applied unilaterally; the published score is one evidentiary input to [Operator]'s judgment, not a substitute for it, and this policy neither requires nor contemplates agreement or coordinated action with any other market participant.''
+\reqitem{B.1}{Recognition policy (exchange / custodian).} ``[Operator] evaluates proposed changes to the Bitcoin consensus rules against the Consensus Change Readiness Checklist (Fulks, \textit{Consensus Change Standards} (8th ed.~2026), \sect{5.1}) as one input to its independent listing, custody, deposit-crediting, and contract-denomination decisions. A proposal that has not been publicly scored, or that scores below the Yellow band, weighs heavily against recognition as `Bitcoin' for those purposes in [Operator]'s own independent assessment, which [Operator] makes for itself and may revisit as the proposal's record develops. This policy is adopted and applied unilaterally; the published score is one evidentiary input to [Operator]'s judgment, not a substitute for it, and this policy neither requires nor contemplates agreement or coordinated action with any other market participant.''
 
 \reqitem{B.2}{Signaling policy (mining pool).} ``[Pool] will not signal readiness for any consensus change that has not completed the minimum review period for its risk category (\sect{3.2}) and published a chain-split risk assessment (\sect{3.5}). [Pool] discloses each signaling decision, and the evaluation supporting it, to connected miners at least thirty days before signaling begins, and provides a mechanism for miners to redirect hashrate without penalty during that period.''
 

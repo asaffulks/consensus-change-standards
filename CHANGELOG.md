@@ -1,5 +1,22 @@
 # Changelog
 
+## v8 — December 2026 (Eighth Edition)
+
+Eighth Edition. Raises checklist criteria 6 and 10 after pre-publication
+feedback that the earlier floors were too low. Taproot, after its seven-week 2019 structured
+review, still meets both and scores 17/17 (Green). BIP-110 (3/20) and SegWit2x
+(about 5/17) are unchanged.
+
+- Criterion 6 / §3.3.A: at least five reviewers, each with prior public review
+  on merged consensus-critical changes, from at least three organizations; ACKs
+  public and tied to the reviewed commit; prior collaboration disclosed (was:
+  three expert reviewers from distinct organizations).
+- Criterion 10 / §3.3.E: at least two of those reviewers each publish a
+  written analysis of the consensus-critical changes and answer questions on it
+  in public (was: one named reviewer attests comprehension).
+- The checklist, the review questions, the Taproot scoring rows, and the
+  summary and emergency-review passages updated to match.
+
 ## v7 — December 2026 (Seventh Edition)
 
 Seventh Edition. Corrects the §3.4 chain-split risk model and the legal and

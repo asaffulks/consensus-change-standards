@@ -5,8 +5,8 @@ authors:
   - family-names: Fulks
     given-names: Asaf
     orcid: "https://orcid.org/0009-0000-3796-0476"
-version: "7.0"
-date-released: 2026-12-01
+version: "8.0"
+date-released: 2026-12-07
 url: "https://asaffulkslaw.com"
 repository-code: "https://github.com/asaffulks/consensus-change-standards"
 doi: 10.5281/zenodo.20651832
@@ -46,10 +46,10 @@ preferred-citation:
     - family-names: Fulks
       given-names: Asaf
       orcid: "https://orcid.org/0009-0000-3796-0476"
-  edition: "Seventh Edition"
+  edition: "Eighth Edition"
   year: 2026
   month: 12
   publisher:
     name: "The Forum Press"
   url: "https://asaffulkslaw.com"
-  notes: "Cite as: Asaf Fulks, Consensus Change Standards: A Legal and Technical Framework for Bitcoin Protocol Governance (7th ed. 2026), asaffulkslaw.com."
+  notes: "Cite as: Asaf Fulks, Consensus Change Standards: A Legal and Technical Framework for Bitcoin Protocol Governance (8th ed. 2026), asaffulkslaw.com."
