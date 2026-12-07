@@ -15,6 +15,9 @@ identifiers:
     value: "10.5281/zenodo.20651832"
     description: "Concept DOI (Zenodo) — resolves to the latest archived release"
   - type: doi
+    value: "10.5281/zenodo.24954415"
+    description: "Version DOI (Zenodo) — Eighth Edition"
+  - type: doi
     value: "10.5281/zenodo.24734355"
     description: "Version DOI (Zenodo) — Seventh Edition"
   - type: doi
