@@ -10,3 +10,5 @@ _fleet_results/
 *.adjudicate_*
 *.domain_reference.json
 *.judge-receipt.json
+References/_audit_figs/
+*.log
