@@ -4,3 +4,9 @@ CLAUDE.md
 CLAUDE_ARCHIVE.md
 emails/
 nostr_drafts/
+# left out of the saves: generated output and logs
+.wrangler/
+_fleet_results/
+*.adjudicate_*
+*.domain_reference.json
+*.judge-receipt.json
